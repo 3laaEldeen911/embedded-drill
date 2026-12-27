@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Embedded Systems — Final · تدريب</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#eef1f5;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+.top{position:sticky;top:0;z-index:20;background:#0f2740;color:#fff;padding:8px 10px 7px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ttl{font-weight:700;font-size:15px;letter-spacing:.2px}
+.ttl span{font-weight:400;opacity:.72;font-size:12px;display:block;margin-top:1px}
+.tbtn{background:#1c3f63;color:#fff;border:1px solid #2c5a86;border-radius:9px;padding:7px 10px;font:600 15px/1 ui-monospace,Menlo,Consolas,monospace;min-width:78px;cursor:pointer}
+.tbtn.run{background:#0b6bcb;border-color:#3b8ee0}
+.r2{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-top:8px}
+.fbtn{background:#1c3f63;color:#fff;border:1px solid #2c5a86;border-radius:9px;padding:8px 11px;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.fbtn.on{background:#0b6bcb;border-color:#3b8ee0}
+.bar{height:5px;background:#1c3f63;border-radius:3px;margin-top:8px;overflow:hidden}
+#barfill{height:100%;width:0;background:linear-gradient(90deg,#39d98a,#0b6bcb);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:5px}
+main{max-width:760px;margin:0 auto;padding:12px 10px 90px}
+body.noar .ar{display:none!important}
+.method{background:#fffdf5;border:1.5px solid #f0d9a8;border-radius:16px;padding:13px 14px;margin-bottom:12px}
+.method h2{margin:0 0 2px;font-size:15px;color:#7a4a06;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.method h2 .en{direction:ltr;font-size:14.5px;color:#0f2740;font-weight:800}
+.method .sub{font-size:12px;color:#8a6a2a;margin:0 0 9px}
+.method ol{margin:0;padding-inline-start:20px}
+.method ol li{font-size:14.5px;line-height:1.65;color:#2b2410;margin-bottom:5px}
+.method .done{margin-top:9px;background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:13.5px;color:#6b4a05}
+.method .done b{color:#8a5a00}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.05)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.b{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef2f7;color:#41546b;font-weight:700}
+.b.n{background:#0f2740;color:#fff}
+.b.t{background:#e8f0fb;color:#0b4a8f}
+.stem{direction:ltr;text-align:left;font-size:15px;color:#0b1c2e;line-height:1.6}
+.stem p{margin:0 0 7px}
+.stem .given{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;white-space:pre-wrap;margin:7px 0}
+.stem b{color:#0f2740}
+.hint{font-size:13px;color:#64748b;margin-top:8px}
+.acts{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.acts button{border-radius:11px;padding:11px 13px;font:700 14px/1.2 inherit;border:1.5px solid #0b6bcb;background:#0b6bcb;color:#fff;cursor:pointer;flex:1 1 auto}
+.acts button.ghost{background:#fff;color:#0b6bcb}
+.acts button.good{border-color:#12805c;background:#12805c}
+.acts button.bad{border-color:#b42318;background:#fff;color:#b42318}
+.acts button:disabled{opacity:.4}
+.sol{margin-top:12px;border-radius:12px;padding:11px 12px;background:#f6f9fd;border:1.5px solid #cfe0f5}
+.sol .hd{font-weight:800;color:#0b4a8f;font-size:13.5px;margin-bottom:8px}
+.step{border-top:1px dashed #d6e2f2;padding:8px 0}
+.step:first-of-type{border-top:0}
+.step .lab{direction:ltr;text-align:left;font:700 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#0f2740;margin-bottom:3px}
+.step .val{direction:ltr;text-align:left;font:700 14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#111827;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;margin:3px 0 4px}
+.step .ar{font-size:13.5px;color:#475569;line-height:1.6}
+.final{margin-top:10px;background:#e9f8f1;border:1.5px solid #a7e3c6;border-radius:10px;padding:9px 11px}
+.final .lab{font-weight:800;color:#0b6b4b;font-size:12.5px;margin-bottom:3px}
+.final .val{direction:ltr;text-align:left;font:800 16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#0b6b4b}
+.wpanel{background:#fff;border-radius:16px;padding:12px;margin-top:12px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.wpanel h3{margin:0 0 8px;font-size:15px;color:#0f2740}
+.done-box{background:#fff;border-radius:16px;padding:18px 14px;text-align:center;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.done-box h2{margin:0 0 6px;font-size:18px;color:#0f2740}
+.done-box .sc{font-size:13.5px;color:#475569;margin-bottom:14px}
+footer{max-width:760px;margin:0 auto;padding:0 12px 26px;font-size:11.5px;color:#64748b;text-align:center;line-height:1.7}
+@media(max-width:560px){.stem{font-size:14.5px}.step .val{font-size:12.5px;line-height:1.45}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="r1">
+    <div class="ttl">Embedded Systems — Final<span id="subtitle">الخميس 31/12 · 10 ص · MCQ + T/F + مقالي + كود</span></div>
+    <div><button class="tbtn" id="tbtn">30:00 ▶</button></div>
+  </div>
+  <div class="r2">
+    <button class="fbtn on" id="fmode">تدريب</button>
+    <button class="fbtn" id="fmiss">اللي فوتته: 0</button>
+    <button class="fbtn on" id="far">عربي</button>
+  </div>
+  <div class="bar"><div id="barfill"></div></div>
+  <div class="meta"><span id="pos">—</span><span id="stats"></span></div>
+</header>
+<main id="main"></main>
+<footer>
+  <div>الشيتات Section 1-8 (ATmega128A · HBE-MCU-Multi II) — Eng. Ahmed Mahfouz · Eng. Alaa Hassan · Eng. Alaa Magdy</div>
+  <div style="margin-top:4px">المحاضرات ES-101 (Linux · Kernel · Syscalls) — Dr. Mahmoud R. Morgan</div>
+  <div style="margin-top:4px">الأسئلة والأرقام زي ما هي في المادة · الشرح بالمصري</div>
+</footer>
+<script>
+window.METHODS = {
+  fund: {
+    en: 'Embedded fundamentals — MCQ',
+    sub: 'Section 1-2 · الغرض هو الفرق، مش الهاردوير',
+    steps: [
+      'أي سؤال بيقارن embedded بـ general-purpose: الإجابة دايمًا في <b>الغرض</b> مش في الهاردوير. Embedded = وظيفة واحدة محددة + موارد محدودة؛ General = مهام كتير + موارد كبيرة + OS كامل.',
+      'الـ microprocessor هو CPU بس ومحتاج memory و peripherals من برة. الـ microcontroller فيه CPU + Flash/RAM + GPIO + timers + communication <b>على شيب واحد</b>.',
+      'البلوكس الخمسة: Input → Processing → Output + <b>Power</b> + <b>Communication</b>. الاتصال اختياري، والباور لأ.',
+      'الفيرموير بيتخزن في <b>Flash</b> وبيفضل موجود بعد ما الكهربا تقطع، والـ RAM متغيرات مؤقتة بتضيع. أي سؤال فيه "after power is removed" إجابته Flash.',
+      'الـ ADC بيحوّل analog → digital، والـ DAC العكس. والـ PWM رقمي بس بيطلع متوسط جهد تناظري (سرعة موتور أو زاوية سيرفو).',
+      'الـ driver (transistor / MOSFET / relay driver / motor driver IC) ليه؟ لأن GPIO مابيديش current كفاية، ولأن الحمل ممكن يكون بجهد أعلى، ولأن الحمل الحثي (relay coil / motor) بيرجع spikes فبيحتاج <b>flyback diode</b>.',
+      'Real-time مش معناها "سريع"، معناها <b>الصح في الوقت الصح</b>. ولو الـ deadline فات في نظام hard real-time يبقى فشل كامل (airbag، pacemaker).',
+      'متلخبطش بين الاتنين:<br>Development flow: Write → Compile → Flash → Run<br>Runtime flow: Sense → Process → Decide → Control → Act'
+    ],
+    done: 'لو اخترت الإجابة وعرفت تقول ليه الباقي غلط، يبقى السؤال ده عدّى.'
+  },
+  tf: {
+    en: 'True / False',
+    sub: 'Section 3 Part B · أشهر 10 عبارات',
+    steps: [
+      'العبارة اللي فيها كلمة مطلقة (must always / never / every / required in every) غالبًا <b>False</b>: مش كل embedded ليه keyboard، ومش كل نظام لازمه communication، والراسبيري باي ينفع جوه منتج.',
+      'أي عبارة فيها مكان غلط للتخزين تبقى False: "firmware in RAM" و "RAM keeps the firmware after power off" الاتنين غلط، لأن الفيرموير في <b>Flash</b>.',
+      '"GPIO can drive a motor directly" = False. لازم driver.',
+      '"Real-time correctness depends on the output and when it is produced" = True.',
+      '"Replace several components at the same time while debugging" = False. غيّر حاجة واحدة وسجّل النتيجة.',
+      '"Disconnect power before changing wiring" = True. و"Firmware decides how the controller responds to sensors" = True.',
+      'لو العبارة فيها <b>ترتيب</b> (Write→Compile→Flash→Run أو Sense→Process→Decide→Control→Act) راجع الترتيب حرف بحرف قبل ما تحكم.',
+      'قاعدة الوقت: لو مش متأكد، اسأل نفسك "هل ده مكتوب في الشيت كده بالحرف؟" لو الشيت قال العكس أو قال إنه اختياري → False.'
+    ],
+    done: 'لو كل عبارة قدرت تحط جنبها السبب في سطر، خلصت.'
+  },
+  linux: {
+    en: 'ES-101 platform & Linux',
+    sub: 'Lecture 1-3 · البوت، الاتصال، الـ kernel، الـ syscalls',
+    steps: [
+      '<b>Host</b> = الجهاز اللي بتطوّر عليه (لابتوبك). <b>Target</b> = البورد اللي بيشغّل النظام (ES-101). اللابتوب مش هو الـ target.',
+      'ES-101: الباور 5V ويفضّل 3A، ومنطق GPIO <b>3.3V</b>. وجود rail 5V مش معناه إن كل pin بيستحمل 5V.',
+      'البوت بالترتيب: Power → Boot firmware → Kernel → Root file system → Login. أي سؤال "إيه اللي بيتم الأول" الإجابة من السلسلة دي.',
+      'الاتصال: SSH = command line · VNC = graphical desktop · Samba = file sharing. اختار الأخف اللي يكفي (لو محتاج تشغّل command بس → SSH).',
+      'الشبكة بالترتيب: Physical link → Addressing → Reachability (ping) → Service (ssh). التصليح يبدأ من <b>أول checkpoint فشل</b>.',
+      'الـ kernel مسؤول عن 5 حاجات: processes، memory، files، devices، networking. و Linux = <b>monolithic</b> + loadable kernel modules.',
+      'الـ source tree: arch/ (المعمارية) · drivers/ · fs/ (الملفات) · kernel/ (scheduling و timers) · mm/ (الذاكرة) · net/ (الشبكة).',
+      'user space vs kernel space: <b>sudo مش بيحول البرنامج لكود kernel</b>، بس بيغيّر الـ privileges. و <b>printf() مش system call</b>، دي دالة مكتبة ممكن تنادي write(). ومكتبة ممكن تخلص شغلها في user space من غير أي syscall.',
+      'فشل syscall: بيرجع <b>-1</b> والسبب في <b>errno</b> (ENOENT = مفيش ملف، EACCES = مفيش صلاحية). و strace بيوريك الـ call والـ arguments والـ return.',
+      'إضافة syscall جديد = Number → Prototype → Code → Table → Build → Verify، ولازم <b>recovery image</b> لأن صورة kernel غلط ممكن تمنع البوت.'
+    ],
+    done: 'لو عرفت تفرّق بين host و target، وبين library function و syscall، خلصت.'
+  },
+  essay: {
+    en: 'Essay / سؤال مقالي',
+    sub: 'Section 3 Part C · إزاي تكتب إجابة كاملة تاخد الدرجة',
+    steps: [
+      'الإجابة الكاملة في المادة = تعريف + 4 خصائص + مثالين، أو الخطوات بالترتيب. مفيش كلام إنشاء.',
+      'لأي سؤال "اشرح من الكود للحركة": اكتب السلسلة بالترتيب <b>Sensor → ADC → CPU/Firmware → Decision → GPIO/PWM → Driver → Actuator</b>، وسطّر دور كل عنصر في سطر.',
+      'لأي سؤال "ليه driver": أربع نقط — GPIO current محدود، الحمل جهده أعلى، spikes من الحمل الحثي (flyback diode)، حماية المتحكم.',
+      'لأي سؤال "قارن": اعمل جدول 6 صفوف — Main purpose / User interface / Resources / Timing / Software / Applications. ده اللي في الشيت بالحرف.',
+      'لأي سؤال "حلل نظام كامل": Input / Processing unit / Decision / Control signals / Driver / Actuators / Power، وبعدها الجملة الشرطية (لو المسافة < 20cm → وقّف ولف).',
+      'اختم بجملة النتيجة: "اللي بيحصل فعليًا فيزيائيًا". دي اللي بتفرق بين إجابة كاملة وإجابة ناقصة.'
+    ],
+    done: 'لو إجابتك فيها الأسماء بالترتيب + جملة نتيجة، خلصت.'
+  },
+  lcd: {
+    en: 'LCD 16x2',
+    sub: 'Section 5-8 · RS/RW/E و init sequence',
+    steps: [
+      'التوصيل: RS → PB0، RW → PB1، E → PB2، والبيانات D0..D7 → PC0..PC7.',
+      'الـ init بالترتيب: <b>0x38</b> (8-bit, 2 lines) → <b>0x0F</b> (display on, cursor on, blink) → <b>0x06</b> (cursor increment) → <b>0x01</b> (clear).',
+      'كتابة حرف: RS = 1، حط الحرف على PORTC، وبعدها <b>E pulse</b> (عالٍ → 5ms → واطي).',
+      'كتابة command: RS = 0 و RW = 0، نفس الـ data + E pulse.',
+      'مكان الكتابة: السطر الأول <b>0x80 + x</b>، السطر التاني <b>0xC0 + x</b>.',
+      'الشاشة بتطلع رموز غريبة؟ راجع RW = 0، والـ E pulse، والتوصيل — مش الكود.'
+    ],
+    done: 'لو الـ init بالترتيب والـ RS متظبط قبل كل byte، خلصت.'
+  },
+  servo: {
+    en: 'Servo — PWM',
+    sub: 'Section 5-7 · عرض النبضة هو الزاوية',
+    steps: [
+      'السيرفو بيتحدد بالـ <b>pulse width</b> مش بالنسبة المئوية: 0.7ms = +90°، 1.5ms = 0°، 2.3ms = −90°.',
+      'كل نبضة لازم تتكرر كل <b>20ms</b>: بعد ما تقفل الـ pin تستنى (20ms − عرض النبضة).',
+      'الكود: <b>sbi(PORTB,7) → _delay_us(700) → cbi(PORTB,7) → _delay_us(19300)</b>.',
+      'عشان السيرفو يفضل واقف على الزاوية، كرر النبضة كتير (for loop 20-50 مرة) مش مرة واحدة.',
+      'زاوية مش في الجدول؟ اعمل interpolation: width = 0.7 + (angle + 90)/180 × 1.6 ms. (+45° → 1.9ms · −45° → 1.1ms)',
+      'الإشارة على PB7 (أو OC1A لو Timer1)، والباور 5V والأرضي مشترك.'
+    ],
+    done: 'لو مجموع (pulse + delay) = 20000µs وكل نبضة متكررة، خلصت.'
+  },
+  code: {
+    en: 'AVR code — DDRx / PORTx / PINx',
+    sub: 'Section 4-8 · أي برنامج بيبدأ من الـ registers',
+    steps: [
+      'كل بورت ليه 3 registers: <b>DDRx</b> (الاتجاه: 1 = output، 0 = input) · <b>PORTx</b> (القيمة اللي بتطلع، أو pull-up لو input) · <b>PINx</b> (بتقرا منه لو input).',
+      'تخلي pin output: <b>sbi(DDRB,7)</b> أو DDRB |= (1<<7). تشغّله: sbi(PORTB,7). تقفله: cbi(PORTB,7).',
+      'كل الـ 8 pins output مرة واحدة: <b>DDRB = 0xff</b>. وأول 4 بس: <b>DDRB = 0x0f</b>.',
+      'أول سطرين دايمًا: <b>#define F_CPU 14745600UL</b> + <b>#include &lt;avr/io.h&gt;</b> (+ <b>&lt;util/delay.h&gt;</b> لو فيه تأخير).',
+      'الـ <b>while(1)</b> هو الـ infinite loop — أي برنامج embedded بيقعد جواه، ومفيش return بيتنفذ.',
+      'قراية push buttons: DDRD = 0x00 (input) وبعدها <b>PORTE = PIND</b> — بتنقل الـ 8 بتات مرة واحدة.',
+      'LED واحد بالترتيب: 0x01 → 0x02 → 0x04 → 0x08 → 0x10 → 0x20 → 0x40 → 0x80 (البت بيزحزح شمال كل مرة).'
+    ],
+    done: 'لو كل pin بتستخدمه متعرّف output، والكود جوّه while(1)، خلصت.'
+  },
+  motor: {
+    en: 'DC & Stepper motors',
+    sub: 'Section 6-8 · اتجاه، سرعة، وعدد الخطوات',
+    steps: [
+      'DC motor: <b>MD1/MD2</b> (PB6/PB7) بيحددوا الاتجاه، و <b>MOTOR_EN</b> (PF0) بيشغّل/يوقف. (PB6=0, PB7=1) ناحية، و(1,0) الناحية التانية.',
+      'الترتيب: Enable (PORTF = 0x01) → ظبط الاتجاه → delay → وقّف (PORTF = 0x00).',
+      'Stepper 1-phase excitation: 0x01 → 0x02 → 0x04 → 0x08 = <b>7.5° لكل نبضة</b>. طريقة 1-2 phase = <b>3.75°</b>.',
+      'عدد النبضات = الزاوية المطلوبة ÷ زاوية الخطوة. لفة كاملة 360/7.5 = <b>48</b> نبضة (أو 96 بالـ 3.75).',
+      'الـ delay بين النبضات هو السرعة: قلّل الـ delay → الموتور يلف أسرع.',
+      'DDRB = 0x0f معناها أول 4 pins بس (ST_A..ST_B′) — مش 0xff.'
+    ],
+    done: 'لو عدد النبضات × زاوية الخطوة = الزاوية المطلوبة، خلصت.'
+  },
+  num: {
+    en: 'حسابات سريعة',
+    sub: 'أرقام بتتكرر في الامتحان',
+    steps: [
+      'السيرفو: pulse = 0.7 + (angle+90)/180 × 1.6 ms، والـ delay المكمّل = 20ms − pulse.',
+      'السيرفو duty = pulse ÷ 20ms × 100. (1.5ms → 7.5%)',
+      'Stepper: عدد النبضات = الزاوية ÷ 7.5 (1-phase) أو ÷ 3.75 (1-2 phase). الوقت = العدد × delay.',
+      'LED patterns: 0x0F = PE0..PE3 ON · 0xF0 = PE4..PE7 ON · 0xAA = البتات الزوجية ON (1,0,1,0…) · 0x55 = العكس.',
+      '8 LEDs بالترتيب وكل واحد 500ms → الدورة الكاملة 4 ثواني.',
+      'دايمًا اكتب الوحدة (ms / µs / درجة / نبضة) جنب الرقم، عشان متتلخبطش في التصحيح.'
+    ],
+    done: 'لو الرقم طالع بالوحدة الصح ومعاه خطوة الحساب، خلصت.'
+  }
+};
+
+/* Part A — MCQ from the Section 3 quiz (Sections 1 & 2) */
+window.PROBLEMS = [
+  {
+    id: 'q1', type: 'fund', tag: 'Section 3 · MCQ 1', level: 'سهلة',
+    stem: '<p><b>1. What is an embedded system?</b></p>' +
+          '<div class="given">A. A computer designed only for playing games\nB. A computer built into a larger product to perform a specific function\nC. A computer that must always have a keyboard and monitor\nD. A large server used to store websites</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'التعريف اللي في الشيت حرفيًا: كمبيوتر مبني جوه منتج أكبر عشان يؤدي وظيفة محددة.' },
+      { lab: 'Why B', val: 'built into a larger product + one specific function', ar: 'المفتاح هنا: الوظيفة المحددة + إنه جزء من منتج تاني. مش الجهاز نفسه هو المنتج.' },
+      { lab: 'Why not the others', val: 'A — gaming is one use of a general-purpose PC, not a definition.\nC — an embedded system often has no keyboard or monitor at all.\nD — a server is the opposite: shared, general-purpose, not built into a product.', ar: 'A و D بيوصفوا أجهزة عامة، و C شرط غلط: أنظمة embedded كتير من غير شاشة ولا كيبورد (ميكروويف، إيرباج).' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q2', type: 'fund', tag: 'Section 3 · MCQ 2', level: 'سهلة',
+    stem: '<p><b>2. Which of the following is a common characteristic of embedded systems?</b></p>' +
+          '<div class="given">A. Unlimited memory and power\nB. No interaction with physical devices\nC. A focused purpose and limited resources\nD. The ability to run every type of application</div>',
+    steps: [
+      { lab: 'Answer', val: 'C', ar: 'خصيصًا: غرض مركّز + موارد محدودة (ذاكرة، طاقة، سعر، حجم).' },
+      { lab: 'Why not the others', val: 'A — the opposite: resources are constrained on purpose.\nB — the opposite: embedded systems read sensors and drive outputs.\nD — that is the general-purpose computer.', ar: 'A و B و D كلهم عكس خصائص الـ embedded اللي في الشيت.' }
+    ],
+    final: 'C'
+  },
+  {
+    id: 'q3', type: 'fund', tag: 'Section 3 · MCQ 3', level: 'سهلة',
+    stem: '<p><b>3. What is the main difference between an embedded system and a general-purpose computer?</b></p>' +
+          '<div class="given">A. An embedded system cannot contain memory\nB. A general-purpose computer performs only one fixed task\nC. An embedded system is optimized for a specific product function\nD. A general-purpose computer cannot connect to the Internet</div>',
+    steps: [
+      { lab: 'Answer', val: 'C', ar: 'الفرق في الغرض والتحسين: embedded متظبط على وظيفة منتج واحدة.' },
+      { lab: 'Why not the others', val: 'A — every embedded system has memory (Flash + RAM).\nB — reversed: the general-purpose computer runs many tasks.\nD — false: PCs connect to the Internet by definition.', ar: 'A و D معلومات غلط، و B مقلوبة: الجهاز العام هو اللي بيعمل مهام كتير.' }
+    ],
+    final: 'C'
+  },
+  {
+    id: 'q4', type: 'fund', tag: 'Section 3 · MCQ 4', level: 'سهلة',
+    stem: '<p><b>4. Which device integrates the CPU, memory, GPIO, timers, and communication peripherals into one chip?</b></p>' +
+          '<div class="given">A. Microprocessor\nB. Microcontroller\nC. Sensor\nD. Motor driver</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — microcontroller', ar: 'الـ microcontroller = CPU + Flash/RAM + GPIO + timers + communication على شيب واحد. ده تعريفه بالحرف.' },
+      { lab: 'Why not the others', val: 'A — a microprocessor is mainly the CPU; memory and peripherals are external.\nC — a sensor measures a physical quantity.\nD — a driver only switches a larger load.', ar: 'الـ microprocessor ناقصه الـ memory والـ peripherals (برة). والسينسور والدرايفر ملهمش علاقة بالمعالجة.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q5', type: 'fund', tag: 'Section 3 · MCQ 5', level: 'سهلة',
+    stem: '<p><b>5. A microprocessor usually requires:</b></p>' +
+          '<div class="given">A. No external components\nB. External memory and peripherals\nC. Only a temperature sensor\nD. A motor driver inside the CPU</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'الـ microprocessor CPU بس، فبيحتاج RAM و ROM و I/O برة — زي اللي في الكمبيوتر.' },
+      { lab: 'Why not the others', val: 'A — wrong by definition.\nC — a sensor is not part of the processor.\nD — no driver sits inside a CPU.', ar: 'الباقي أوصاف مش منطقية أصلًا؛ الاختيار الصح هو اللي بيكمّل تعريف الـ microprocessor.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q6', type: 'fund', tag: 'Section 3 · MCQ 6', level: 'متوسطة',
+    stem: '<p><b>6. Why is timing important in a safety-critical embedded system?</b></p>' +
+          '<div class="given">A. The system must always use the fastest processor\nB. The system may produce the correct output at the wrong time\nC. Timing is only important in desktop applications\nD. Timing reduces the physical size of the circuit</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'الوقت جزء من الصحة: نفس الإجابة الصح لو طلعت متأخرة تبقى فشل (إيرباج متأخر = كارثة).' },
+      { lab: 'Why not the others', val: 'A — the fastest processor is not the requirement; the deadline is.\nC — the opposite: desktop apps tolerate delay, safety systems do not.\nD — timing has nothing to do with physical size.', ar: 'A غلط لأن المطلوب الـ deadline مش أسرع شيب، و D معلومة غريبة تمامًا.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q7', type: 'fund', tag: 'Section 3 · MCQ 7', level: 'سهلة',
+    stem: '<p><b>7. Why is energy efficiency important in embedded systems?</b></p>' +
+          '<div class="given">A. It increases the number of buttons\nB. It extends battery life and reduces heat\nC. It prevents the use of sensors\nD. It removes the need for software</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'طاقة أقل = بطارية أطول + حرارة أقل + مكونات أأمن. ده اللي في الشيت.' },
+      { lab: 'Why not the others', val: 'A, C, D — none of them follows from lower power consumption.', ar: 'التلاتة التانيين ملهمش علاقة بالطاقة خالص.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q8', type: 'fund', tag: 'Section 3 · MCQ 8', level: 'سهلة',
+    stem: '<p><b>8. Which list contains the five main blocks of an embedded system?</b></p>' +
+          '<div class="given">A. CPU, keyboard, printer, Internet, and database\nB. Input, processing, output, power, and communication\nC. Sensor, compiler, RAM, battery, and monitor\nD. Code, program, file, folder, and operating system</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'الخمسة: Input · Processing · Output · Power · Communication. الباور مش اختياري، الاتصال اختياري.' },
+      { lab: 'Why not the others', val: 'A — mixed parts of a PC.\nC — mixes a tool (compiler) with hardware.\nD — all software concepts, not system blocks.', ar: 'الباقي كله خلط بين مكونات وأدوات ومفاهيم سوفتوير.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q9', type: 'fund', tag: 'Section 3 · MCQ 9', level: 'سهلة',
+    stem: '<p><b>9. Where is firmware normally stored inside a microcontroller?</b></p>' +
+          '<div class="given">A. RAM\nB. Flash memory\nC. ADC\nD. GPIO</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — Flash', ar: 'الفيرموير بيتحفظ في Flash ويفضل موجود بعد فصل الكهربا.' },
+      { lab: 'Why not the others', val: 'A — RAM is temporary and loses its content at power off.\nC — the ADC converts analog to digital.\nD — GPIO are the pins.', ar: 'RAM بتضيع، والـ ADC والـ GPIO أجزاء وظيفية مش تخزين.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q10', type: 'fund', tag: 'Section 3 · MCQ 10', level: 'سهلة',
+    stem: '<p><b>10. What is the main function of an ADC?</b></p>' +
+          '<div class="given">A. To convert a digital value into motor movement\nB. To convert an analog voltage into a digital value\nC. To store the firmware\nD. To increase the power-supply voltage</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'ADC = Analog to Digital Converter: بياخد جهد متغير من السينسور ويحوله رقم يقدر الكود يقارنه.' },
+      { lab: 'Why not the others', val: 'A — a driver + actuator do that.\nC — that is Flash.\nD — that is a power supply (converter/regulator), not an ADC.', ar: 'A شغل الدرايفر والموتور، C الفلاش، D دايرة الباور.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q11', type: 'fund', tag: 'Section 3 · MCQ 11', level: 'سهلة',
+    stem: '<p><b>11. Why is a driver circuit required when controlling a motor?</b></p>' +
+          '<div class="given">A. The motor can only understand C code\nB. A GPIO pin cannot normally supply the motor required current\nC. The driver stores the program\nD. The driver measures the motor temperature</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'الـ GPIO بيدي إشارة تحكم بتيار صغير، والموتور عايز تيار كبير وجهد ممكن يكون أعلى.' },
+      { lab: 'Why not the others', val: 'A — the motor does not read code.\nC — program storage is Flash.\nD — that is a sensor job.', ar: 'A و C و D مش وظائف الدرايفر. الدرايفر = واجهة كهربية بين إشارة صغيرة وحمل كبير.' },
+      { lab: 'Bonus point', val: 'inductive load → voltage spikes → flyback diode', ar: 'لو السؤال عن الريلاي/الموتور: زوّد إن الحمل الحثي بيرجع spikes والـ flyback diode بيحمي.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q12', type: 'fund', tag: 'Section 3 · MCQ 12', level: 'سهلة',
+    stem: '<p><b>12. Which sequence correctly represents the development flow?</b></p>' +
+          '<div class="given">A. Run → Sense → Decide → Act\nB. Write → Compile → Flash → Run\nC. Flash → Write → Run → Compile\nD. Sense → Process → Control → Act</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'التطوير: تكتب C → الكومبايلر يحولها machine code → تحرقها في Flash → تشتغل بعد الـ reset.' },
+      { lab: 'Why not the others', val: 'A and D are the runtime control flow, not development.\nC has the order wrong: you cannot flash before compiling.', ar: 'A و D هما runtime flow. و C ترتيبها مستحيل: مش معقول تحرق قبل ما تكومبايل.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q13', type: 'fund', tag: 'Section 3 · MCQ 13', level: 'سهلة',
+    stem: '<p><b>13. Which sequence correctly represents the runtime control flow?</b></p>' +
+          '<div class="given">A. Write → Compile → Flash → Run\nB. Power → Store → Compile → Stop\nC. Sense → Process → Decide → Control → Act\nD. Input → Flash → RAM → Compiler</div>',
+    steps: [
+      { lab: 'Answer', val: 'C', ar: 'وقت التشغيل: يحس → يعالج → يقرر → يتحكم → ينفذ حركة.' },
+      { lab: 'Why not the others', val: 'A is development flow.\nB mixes development with runtime and ends in Stop.\nD is not a flow at all.', ar: 'A هو development flow. السؤال بيلعب على الفرق بين الاتنين — راجع الاتجاه قبل ما تختار.' }
+    ],
+    final: 'C'
+  },
+  {
+    id: 'q14', type: 'fund', tag: 'Section 3 · MCQ 14', level: 'متوسطة',
+    stem: '<p><b>14. What is commonly connected across a DC relay coil to protect the circuit from voltage spikes?</b></p>' +
+          '<div class="given">A. Push button\nB. Flyback diode\nC. Temperature sensor\nD. MicroSD card</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — flyback diode', ar: 'الكويل لما يفصل بيرجع جهد عالي عكسي؛ الدايود بيفرّغه ويحمي الترانزستور/المتحكم.' },
+      { lab: 'Why not the others', val: 'A — an input device.\nC — a sensor.\nD — storage for the Linux image.', ar: 'التلاتة التانيين ملهمش علاقة بحماية الحمل الحثي.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'q15', type: 'fund', tag: 'Section 3 · MCQ 15', level: 'سهلة',
+    stem: '<p><b>15. In an obstacle-avoiding robot, what happens when the measured distance is below the safe limit?</b></p>' +
+          '<div class="given">A. The robot increases its speed\nB. The robot ignores the sensor\nC. The robot stops and changes direction\nD. The microcontroller permanently turns itself off</div>',
+    steps: [
+      { lab: 'Answer', val: 'C', ar: 'الكود في الشيت: if (distance < 20) { stop_motors(); turn_right(); }' },
+      { lab: 'Why not the others', val: 'A — increasing speed makes the collision worse.\nB — ignoring the sensor defeats the whole system.\nD — the controller keeps running; only the motors stop.', ar: 'A و B و D كلهم بيعطّلوا وظيفة النظام. الصح: يوقف ويغيّر الاتجاه.' }
+    ],
+    final: 'C'
+  },
+
+  /* Part B — True / False */
+  {
+    id: 't1', type: 'tf', tag: 'Section 3 · T/F 1', level: 'سهلة',
+    stem: '<p><b>1. An embedded system is normally designed to perform one specific function or a limited set of related functions.</b></p><p>True or false?</p>',
+    steps: [
+      { lab: 'Answer', val: 'True', ar: 'ده تعريفه: وظيفة محددة أو مجموعة صغيرة من الوظائف المرتبطة.' }
+    ],
+    final: 'True'
+  },
+  {
+    id: 't2', type: 'tf', tag: 'Section 3 · T/F 2', level: 'سهلة',
+    stem: '<p><b>2. Every embedded system must have a keyboard, mouse, and desktop interface.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'False', ar: 'كلمة every هي الفخ. أنظمة كتير عندها أزرار أو LEDs أو مفيش واجهة خالص.' }
+    ],
+    final: 'False'
+  },
+  {
+    id: 't3', type: 'tf', tag: 'Section 3 · T/F 3', level: 'متوسطة',
+    stem: '<p><b>3. In a real-time system, correctness depends on both the output and when the output is produced.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'True', ar: 'ده تعريف الـ real-time: النتيجة الصح في الوقت الصح.' }
+    ],
+    final: 'True'
+  },
+  {
+    id: 't4', type: 'tf', tag: 'Section 3 · T/F 4', level: 'متوسطة',
+    stem: '<p><b>4. A Raspberry Pi can never be used as part of an embedded product.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'False', ar: 'never كلمة مطلقة. الراسبيري باي ينفع جوه منتج، والفرق بيبقى في الدور مش في البورد.' }
+    ],
+    final: 'False'
+  },
+  {
+    id: 't5', type: 'tf', tag: 'Section 3 · T/F 5', level: 'سهلة',
+    stem: '<p><b>5. RAM keeps the firmware permanently after the power is removed.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'False', ar: 'الفيرموير في Flash. RAM متغيرات مؤقتة وبتضيع مع الكهربا.' }
+    ],
+    final: 'False'
+  },
+  {
+    id: 't6', type: 'tf', tag: 'Section 3 · T/F 6', level: 'متوسطة',
+    stem: '<p><b>6. Communication is required in every embedded system.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'False', ar: 'الاتصال اختياري. البلوكس الأساسية: input، processing، output، power. الاتصال بيتضاف لما النظام محتاج يشارك بيانات.' }
+    ],
+    final: 'False'
+  },
+  {
+    id: 't7', type: 'tf', tag: 'Section 3 · T/F 7', level: 'سهلة',
+    stem: '<p><b>7. A motor or relay coil can be safely connected directly to a GPIO pin.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'False', ar: 'لازم driver. الـ GPIO مش بيستحمل تيار الحمل، والحمل الحثي بيرجع spikes.' }
+    ],
+    final: 'False'
+  },
+  {
+    id: 't8', type: 'tf', tag: 'Section 3 · T/F 8', level: 'سهلة',
+    stem: '<p><b>8. Power should be disconnected before changing circuit wiring.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'True', ar: 'قاعدة سلامة أساسية: افصل الباور قبل أي تغيير في التوصيل.' }
+    ],
+    final: 'True'
+  },
+  {
+    id: 't9', type: 'tf', tag: 'Section 3 · T/F 9', level: 'سهلة',
+    stem: '<p><b>9. During systematic debugging, several components should be replaced randomly at the same time.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'False', ar: 'غيّر حاجة واحدة وسجّل النتيجة. لو غيّرت كذا حاجة مش هتعرف إيه اللي صلّح.' }
+    ],
+    final: 'False'
+  },
+  {
+    id: 't10', type: 'tf', tag: 'Section 3 · T/F 10', level: 'سهلة',
+    stem: '<p><b>10. Firmware determines how the controller responds to information received from sensors.</b></p>',
+    steps: [
+      { lab: 'Answer', val: 'True', ar: 'الفيرموير هو البرنامج اللي بيقرا السينسور ويقرر ويتحكم — ده دوره بالظبط.' }
+    ],
+    final: 'True'
+  }
+];
+
+/* Part C — Lecture MCQ (ES-101 / Linux) + Essay */
+window.PROBLEMS.push(
+  {
+    id: 'l1', type: 'linux', tag: 'Lecture 2 · host vs target', level: 'سهلة',
+    stem: '<p><b>You write the code on your laptop and the ES-101 board runs Linux and controls the hardware. What is the laptop called in this workflow?</b></p>' +
+          '<div class="given">A. The target\nB. The host\nC. The driver\nD. The peripheral</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — the host', ar: 'الـ host هو مكان التطوير (لابتوبك)، والـ target هو البورد اللي بيشغل النظام.' },
+      { lab: 'Why not the others', val: 'A — the target is the ES-101 itself.\nC — a driver is a circuit or kernel code, not your PC.\nD — a peripheral is a device attached to the board.', ar: 'A مقلوبة، و C و D مصطلحات تانية خالص.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l2', type: 'linux', tag: 'Lecture 2 · boot sequence', level: 'متوسطة',
+    stem: '<p><b>Which sequence correctly describes power-on to Linux login on the ES-101?</b></p>' +
+          '<div class="given">A. Power → Kernel → Boot firmware → Login → Root file system\nB. Power → Boot firmware → Kernel → Root file system → Login\nC. Power → Root file system → Kernel → Boot firmware → Login\nD. Boot firmware → Power → Kernel → Login → Root file system</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'الباور الأول، بعدين الـ boot firmware بيلاقي ملفات البوت، بعدين الـ kernel يتحمل، بعدين الـ root file system يبقى متاح، وبعدين الـ login.' },
+      { lab: 'Why not the others', val: 'A — the kernel cannot load before the boot firmware finds it.\nC — the root file system comes after the kernel.\nD — power always comes first.', ar: 'الفكرة إن كل خطوة بتفتح اللي بعدها: مش ممكن kernel قبل firmware ولا rootfs قبل kernel.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l3', type: 'linux', tag: 'Lecture 2 · SSH / VNC / Samba', level: 'سهلة',
+    stem: '<p><b>You only need to run three Linux commands and read a log file on the target. Which connection method is correct?</b></p>' +
+          '<div class="given">A. VNC, because it shows the desktop\nB. SSH, because it gives a remote command line\nC. Samba, because it shares files\nD. Local display, because it is the fastest</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — SSH', ar: 'SSH = command line عن بعد. أخف طريقة وتكفي أي شغل أوامر و لوجات.' },
+      { lab: 'Why not the others', val: 'A — VNC is for a graphical desktop; unnecessary here.\nC — Samba is for file sharing.\nD — a local display is not remote access.', ar: 'A زيادة تقيلة على مهمة بسيطة، C لنقل الملفات، D مش عن بعد.' },
+      { lab: 'The rule', val: 'SSH → command line · VNC → GUI · Samba → files', ar: 'احفظ التلاتة كده، السؤال بييجي بصيغة "أنسب طريقة لإيه".' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l4', type: 'linux', tag: 'Lecture 2 · GPIO voltage', level: 'متوسطة',
+    stem: '<p><b>What logic level do the ES-101 processor GPIO pins use?</b></p>' +
+          '<div class="given">A. 1.8 V\nB. 3.3 V\nC. 5 V on every pin\nD. 12 V</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — 3.3 V', ar: 'منطق الـ GPIO 3.3V. وجود rail 5V على البورد مش معناه إن كل pin بياخد 5V.' },
+      { lab: 'Why not the others', val: 'A — 1.8 V is used on some other processors, not this one.\nC — 5 V is only on selected power rails, not on GPIO signals.\nD — 12 V would destroy the pin.', ar: 'C هو الفخ اللي في المحاضرة: rail 5V موجود، بس الـ pins مش كلها 5V.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l5', type: 'linux', tag: 'Lecture 3 · kernel responsibilities', level: 'متوسطة',
+    stem: '<p><b>Which of these is NOT one of the five kernel responsibilities?</b></p>' +
+          '<div class="given">A. Process scheduling\nB. Memory management\nC. File systems\nD. Compiling the application source code</div>',
+    steps: [
+      { lab: 'Answer', val: 'D', ar: 'الكومبايلر برنامج user space. الـ kernel مسؤول عن processes، memory، files، devices، networking.' },
+      { lab: 'Why not the others', val: 'A, B, C are three of the five duties.\nThe other two: devices and networking.', ar: 'التلاتة دول جزء من الخمسة فعلًا، فالسؤال بيدور على الغريب.' }
+    ],
+    final: 'D'
+  },
+  {
+    id: 'l6', type: 'linux', tag: 'Lecture 3 · kernel architecture', level: 'سهلة',
+    stem: '<p><b>Which architecture does Linux use?</b></p>' +
+          '<div class="given">A. A microkernel, with all services outside the privileged core\nB. A monolithic kernel, with support for loadable kernel modules\nC. No kernel at all\nD. A monolithic kernel that cannot be extended after building</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'Linux = monolithic kernel + loadable modules (تقدر تضيف وظائف kernel من غير ما تبني الصورة كلها).' },
+      { lab: 'Why not the others', val: 'A — that is the microkernel idea, not Linux.\nC — impossible, Linux is built around the kernel.\nD — modules are exactly what makes it extensible.', ar: 'A هو الميكروكرنل (البديل اللي بيتقارن بيه)، و D نفي لحقيقة الـ modules.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l7', type: 'linux', tag: 'Lecture 3 · library vs syscall', level: 'متوسطة',
+    stem: '<p><b>Is printf() a system call?</b></p>' +
+          '<div class="given">A. Yes, every printf call enters the kernel immediately\nB. No, it is a C library function that may eventually use write()\nC. Yes, because it produces output\nD. No, and it can never cause a system call</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'printf دالة مكتبة. المخرج بيتبفر، ولما البفر يتملى المكتبة بتنادي write() — وممكن متحصلش syscall خالص في النداء ده.' },
+      { lab: 'Why not the others', val: 'A — buffering means the kernel is not entered on every call.\nC — producing output is not what makes something a system call.\nD — it *may* use write(), so this is too absolute.', ar: 'A و D مطلقين في اتجاهين مختلفين، C سبب مش تعريف.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l8', type: 'linux', tag: 'Lecture 3 · errno', level: 'متوسطة',
+    stem: '<p><b>A system-call wrapper returns -1. Where do you find the reason?</b></p>' +
+          '<div class="given">A. In the return value itself\nB. In errno — for example ENOENT (no such file) or EACCES (permission denied)\nC. In the kernel source tree only\nD. In the compiler output</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — errno', ar: 'الـ -1 بتقول "فشل"، و errno بتقول "ليه": ENOENT = مفيش ملف، EACCES = مفيش صلاحية.' },
+      { lab: 'Why not the others', val: 'A — -1 only says failure.\nC — you would not read the source tree to debug one call.\nD — the compiler never ran the program.', ar: 'A ناقصة، C و D مش مكان المعلومة أصلًا.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l9', type: 'linux', tag: 'Lecture 3 · strace', level: 'متوسطة',
+    stem: '<p><b>Which command shows the system calls a program makes, with arguments and return values?</b></p>' +
+          '<div class="given">A. ping\nB. strace -e openat,read,write,close ./app\nC. hostnamectl\nD. ip addr</div>',
+    steps: [
+      { lab: 'Answer', val: 'B — strace', ar: 'strace بيشغّل البرنامج تحت التتبع ويوريك كل syscall والـ arguments والـ return (مثال: openat(...) = 3).' },
+      { lab: 'Why not the others', val: 'A — ping tests network reachability.\nC — confirms the target host name.\nD — shows network interfaces and addresses.', ar: 'التلاتة التانيين أدوات شبكة من Lecture 2، مش تتبع syscalls.' }
+    ],
+    final: 'B'
+  },
+  {
+    id: 'l10', type: 'linux', tag: 'Lecture 3 · adding a syscall', level: 'صعبة',
+    stem: '<p><b>What is the correct order of stages for adding a new system call?</b></p>' +
+          '<div class="given">A. Build → Code → Table → Number → Verify → Prototype\nB. Number → Prototype → Code → Table → Build → Verify\nC. Code → Build → Number → Verify → Table → Prototype\nD. Prototype → Build → Code → Number → Table → Verify</div>',
+    steps: [
+      { lab: 'Answer', val: 'B', ar: 'رقم متاح → تعريف الواجهة (prototype) → الكود → التسجيل في الجدول → بناء الـ kernel → التحقق بعد البوت.' },
+      { lab: 'Why not the others', val: 'A and C — you cannot build before the code and the table exist.\nD — build before code is impossible.', ar: 'كل الاختيارات التانية بتبني قبل ما الكود والجدول يخلصوا، وده مستحيل عمليًا.' },
+      { lab: 'The exam sentence', val: 'preserve a known-good recovery path before testing', ar: 'لو السؤال سأل "ليه recovery image": لأن صورة kernel غلط ممكن تمنع البوت.' }
+    ],
+    final: 'B'
+  },
+
+  /* Part D — Essay */
+  {
+    id: 'e1', type: 'essay', tag: 'Section 3 · Essay 1', level: 'سهلة',
+    stem: '<p><b>Define an embedded system and explain four of its common characteristics. Give two real-world examples.</b></p>',
+    steps: [
+      { lab: 'Definition', val: 'A computer built into a larger product to\nperform one specific function (or a\nlimited set) under real constraints.', ar: 'ابدأ بالتعريف ده بالحرف — هو نص درجة السؤال.' },
+      { lab: 'Four characteristics', val: '1. Focused purpose — designed around one product function.\n2. Physical interaction — reads sensors, drives outputs.\n3. Limited resources — memory, power, cost, size.\n4. Timing matters — must respond within a deadline.\n(also: reliable repetition — the same\nloop runs thousands of times)', ar: 'اختار أربعة واكتبهم مرقمين. لو عايز تزوّد الخامس: reliable repetition.' },
+      { lab: 'Two examples', val: 'Washing-machine controller · car airbag controller', ar: 'أي مثالين من الشيت. متكتبش موبايل، لأنه مثال ملخبط.' },
+      { lab: 'How marks are lost', val: 'Writing only a definition with no\ncharacteristics, or examples with no\nexplanation.', ar: 'الدرجة بتتوزع: تعريف + خصائص + أمثلة. لو نسيت جزء بتخسر الجزء ده.' }
+    ],
+    final: 'Definition + 4 characteristics + 2 examples'
+  },
+  {
+    id: 'e2', type: 'essay', tag: 'Section 3 · Essay 2', level: 'متوسطة',
+    stem: '<p><b>Compare an embedded system with a general-purpose computer in terms of: main purpose, user interface, resources, timing requirements, software, and applications.</b></p>',
+    steps: [
+      { lab: 'Main purpose', val: 'Embedded: one focused product function.\nGeneral: many user-selected applications.', ar: 'الغرض هو أساس الفرق كله.' },
+      { lab: 'User interface', val: 'Embedded: buttons, LEDs, or no screen.\nGeneral: keyboard, mouse, display, desktop UI.', ar: 'embedded ممكن يكون من غير واجهة خالص.' },
+      { lab: 'Resources', val: 'Embedded: selected to meet cost, power, size limits.\nGeneral: more memory and processing power.', ar: 'الموارد في embedded بتتختار على قد الوظيفة.' },
+      { lab: 'Timing', val: 'Embedded: may need predictable or real-time response.\nGeneral: fast response useful, not deadline-driven.', ar: 'الـ real-time مش شرط في الجهاز العام.' },
+      { lab: 'Software', val: 'Embedded: firmware tied closely to the hardware.\nGeneral: applications on a full operating system.', ar: 'فيرموير مقابل تطبيقات على OS كامل.' },
+      { lab: 'Applications', val: 'Embedded: thermostat, ECU, printer, robot controller.\nGeneral: laptop, workstation, desktop PC.', ar: 'اختار من الأمثلة دي بالحرف. الست صفوف دول هما الإجابة الكاملة.' }
+    ],
+    final: '6-row table, embedded vs general'
+  },
+  {
+    id: 'e3', type: 'essay', tag: 'Section 3 · Essay 3', level: 'سهلة',
+    stem: '<p><b>Explain the difference between a microprocessor and a microcontroller. Why is the microcontroller the primary tool for dedicated control applications?</b></p>',
+    steps: [
+      { lab: 'Microprocessor', val: 'Mainly the CPU. Requires external memory\nand peripheral chips (as in a computer).', ar: 'CPU بس + RAM/ROM و I/O برة.' },
+      { lab: 'Microcontroller', val: 'Integrates CPU + memory (Flash/RAM) +\nGPIO + timers + communication\nperipherals in one chip.', ar: 'كل حاجة على شيب واحد — ده الفرق الجوهري.' },
+      { lab: 'Why MCU for control', val: 'Compact · inexpensive · low power ·\npredictable timing · built for dedicated\nembedded tasks.', ar: 'أربع أسباب على الأقل: حجم، سعر، طاقة، توقيت متوقع.' },
+      { lab: 'Tie it back', val: 'Our primary lab tool is the ATmega128A on the HBE-MCU-Multi II kit.', ar: 'لو ذكرت اسم الشيب اللي في السكاشن بيبقى فيه bonus في نظر المصحح.' }
+    ],
+    final: 'CPU-only vs all-in-one chip + 4 reasons'
+  },
+  {
+    id: 'e4', type: 'essay', tag: 'Section 3 · Essay 4', level: 'متوسطة',
+    stem: '<p><b>Using a temperature-controlled fan, explain how C code produces a physical action. Include: sensor, ADC, CPU and firmware, decision, GPIO or PWM, driver circuit, and fan.</b></p>',
+    steps: [
+      { lab: 'The chain (write it first)', val: 'Sensor → ADC → CPU/Firmware → Decision → GPIO/PWM → Driver → Fan', ar: 'اكتب السلسلة الأول في سطر واحد، وبعدها اشرح كل عنصر.' },
+      { lab: 'Sensor + ADC', val: 'The temperature sensor outputs an analog\nvoltage; the ADC converts it to a number.', ar: 'السينسور بيطلع جهد متغير، والـ ADC بيحوله رقم.' },
+      { lab: 'CPU + firmware + decision', val: 'The CPU runs the stored firmware and compares the value with the limit:\nif (temperature > 30) { fan_on(); } else { fan_off(); }', ar: 'القرار سطر if — اكتبه في الإجابة، بيوضح إنك فاهم مش حافظ.' },
+      { lab: 'Output + driver', val: 'GPIO (or PWM for speed) sends the\ncontrol signal; the driver supplies the\nfan current.', ar: 'الـ GPIO بيدي إشارة صغيرة، والدرايفر بيدي التيار.' },
+      { lab: 'Act', val: 'The fan spins — a physical action in the real world.', ar: 'اقفل بجملة النتيجة الفيزيائية.' }
+    ],
+    final: 'Sensor → ADC → CPU/Firmware → Decision → GPIO/PWM → Driver → Fan'
+  },
+  {
+    id: 'e5', type: 'essay', tag: 'Section 3 · Essay 5', level: 'متوسطة',
+    stem: '<p><b>Explain why a motor or relay must not be connected directly to a microcontroller GPIO pin. Mention at least four hardware-safety checks to complete before power is connected.</b></p>',
+    steps: [
+      { lab: 'Why not direct', val: 'GPIO supplies only limited current.\nThe load may need more current and a\ndifferent voltage. Inductive loads make\nvoltage spikes. The pin and the MCU can\nbe damaged.', ar: 'أربع أسباب: تيار محدود، جهد مختلف، spikes، تلف المتحكم.' },
+      { lab: 'The driver', val: 'Transistor / MOSFET / relay driver /\nmotor-driver IC takes the small control\nsignal and switches the large load.\nAdd a flyback diode on inductive loads.', ar: 'اسم أي واحد من دول يكفي، بس اذكر الدايود كمان.' },
+      { lab: 'Four safety checks', val: '1. Voltage of the board and every component\n2. Pinout verified from the pin map (never from position or colour)\n3. Polarity\n4. Ground (common ground)\n5. Current requirement / current-limiting resistor for LEDs\n6. Power disconnected before rewiring', ar: 'السلسلة اللي في الشيت: Voltage → Pinout → Polarity → Ground → Current. اختار أربعة على الأقل.' },
+      { lab: 'Closing line', val: 'Never connect a motor or relay coil directly to a GPIO pin.', ar: 'الجملة دي بتقفل الإجابة وبتاخد الدرجة الأخيرة.' }
+    ],
+    final: '4 reasons + driver + 4 safety checks'
+  },
+  {
+    id: 'e6', type: 'essay', tag: 'Section 3 · Essay 6', level: 'متوسطة',
+    stem: '<p><b>Analyze an obstacle-avoiding robot as a complete embedded system: input, processing unit, decision, control signals, driver, actuators, power. Then explain what it does when an obstacle is closer than 20 cm.</b></p>',
+    steps: [
+      { lab: 'Input', val: 'Ultrasonic sensor measures the distance to the obstacle.', ar: 'السينسور = المسافة.' },
+      { lab: 'Processing unit + decision', val: 'Microcontroller reads the distance and compares it with the safe limit.', ar: 'المتحكم بيقارن بالحد الآمن.' },
+      { lab: 'Control signals + driver', val: 'GPIO direction signals and PWM speed signals command the motor driver.', ar: 'إشارات اتجاه + PWM سرعة رايحة للدرايفر.' },
+      { lab: 'Actuators + power', val: 'Two DC motors move the robot.\nController and motors get separate,\ncorrectly designed power paths.', ar: 'الموتورز بتنفذ، والباور متظبط لكل جزء.' },
+      { lab: 'Under 20 cm', val: 'distance = read_ultrasonic();\nif (distance < 20) { stop_motors(); turn_right(); } else { move_forward(); }', ar: 'الكود ده موجود في الشيت — اكتبه زي ما هو.' },
+      { lab: 'One sentence answer', val: 'The robot stops and turns away from the obstacle.', ar: 'لو مش فاضي للتحليل، الجملة دي لوحدها تجيب درجة السؤال المباشر.' }
+    ],
+    final: 'Ultrasonic → MCU → motor driver → DC motors; under 20 cm stop and turn'
+  }
+);
+
+/* Part E — AVR code problems + Part F — quick numbers */
+window.PROBLEMS.push(
+  {
+    id: 'c1', type: 'code', tag: 'Section 4 · LEDs', level: 'سهلة',
+    stem: '<p><b>Write a C program for the ATmega128A that turns all eight LEDs on for 0.5 s, then off for 0.5 s, forever.</b></p>' +
+          '<div class="given">LED0..LED7 are wired to PE0..PE7\nClock: F_CPU = 14745600UL</div>',
+    steps: [
+      { lab: 'Step 1 — Wiring', val: 'Port E (PE0..PE7) → LED0..LED7\n8-pin cable', ar: 'أول حاجة في السؤال العملي: التوصيل. بورت E كله رايح للـ 8 LEDs.' },
+      { lab: 'Step 2 — Headers + clock', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n#include <util/delay.h>', ar: 'F_CPU لازم قبل delay.h عشان التأخيرات تبقى صح.' },
+      { lab: 'Step 3 — Direction', val: 'DDRE = 0xff;   // port E = output', ar: '0xff = كل الـ 8 بتات 1 = output. لو نسيت السطر ده الـ LEDs مش هتشتغل.' },
+      { lab: 'Step 4 — The loop', val: 'while (1) {\n    PORTE = 0xff;   // ON\n    _delay_ms(500);\n    PORTE = 0x00;   // OFF\n    _delay_ms(500);\n}', ar: 'while(1) = تشغيل مستمر. 0xff كله شغال، 0x00 كله مقفول، و500ms بينهم.' },
+      { lab: 'Full program', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    DDRE = 0xff;\n    while (1) {\n        PORTE = 0xff;\n        _delay_ms(500);\n        PORTE = 0x00;\n        _delay_ms(500);\n    }\n    return 0;\n}', ar: 'ده الشكل النهائي اللي بيتكتب في الورقة.' }
+    ],
+    final: 'DDRE = 0xff; PORTE = 0xff / 0x00 with 500 ms delays'
+  },
+  {
+    id: 'c2', type: 'code', tag: 'Section 4 · LEDs sequential', level: 'سهلة',
+    stem: '<p><b>Write a C program that turns the LEDs on one after another, each for 0.5 s, then repeats.</b></p>' +
+          '<div class="given">LED0..LED7 → PE0..PE7</div>',
+    steps: [
+      { lab: 'The trick', val: 'one bit walks left:\n0x01 → 0x02 → 0x04 → 0x08\n0x10 → 0x20 → 0x40 → 0x80', ar: 'كل مرة بتزحزح البت خطوة شمال. كل قيمة = LED واحد بس شغال.' },
+      { lab: 'Why these numbers', val: '0x01 = 0000 0001 → PE0\n0x02 = 0000 0010 → PE1\n0x04 = 0000 0100 → PE2\n0x80 = 1000 0000 → PE7', ar: 'القيم hex لكل بت لوحده. احفظها أو اكتبها binary وسهلة.' },
+      { lab: 'Full program', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    DDRE = 0xff;\n    while (1) {\n        PORTE = 0x01; _delay_ms(500);\n        PORTE = 0x02; _delay_ms(500);\n        PORTE = 0x04; _delay_ms(500);\n        PORTE = 0x08; _delay_ms(500);\n        PORTE = 0x10; _delay_ms(500);\n        PORTE = 0x20; _delay_ms(500);\n        PORTE = 0x40; _delay_ms(500);\n        PORTE = 0x80; _delay_ms(500);\n    }\n    return 0;\n}', ar: 'ده نفس كود الشيت. لو عايزه أنضف استخدم for + (1<<i)، بس الطريقة دي أضمن في الامتحان.' }
+    ],
+    final: 'PORTE walks 0x01 → 0x80 with 500 ms each'
+  },
+  {
+    id: 'c3', type: 'code', tag: 'Section 4 · push buttons', level: 'سهلة',
+    stem: '<p><b>Eight push buttons are wired to PD0..PD7 and eight LEDs to PE0..PE7. Write a program where pressing switch n lights LED n.</b></p>',
+    steps: [
+      { lab: 'Step 1 — Wiring', val: 'Port D (PD0..PD7) → BT0..BT7\nPort E (PE0..PE7) → LED0..LED7', ar: 'الضغط على switch رقمه زي LED رقمه — فالربط مباشر bit لـ bit.' },
+      { lab: 'Step 2 — Directions', val: 'DDRE = 0xff;   // LEDs = output\nDDRD = 0x00;   // buttons = input', ar: 'الاتجاهين لازم يتظبطوا: E output و D input.' },
+      { lab: 'Step 3 — The read', val: 'PORTE = PIND;', ar: 'PINx هو register القراية. بناخد الحالة كلها من D ونحطها على E مرة واحدة — مش محتاجين if لكل زرار.' },
+      { lab: 'Full program', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n\nint main(void) {\n    DDRE = 0xff;\n    DDRD = 0x00;\n    while (1) {\n        PORTE = PIND;\n    }\n    return 0;\n}', ar: 'مفيش delay هنا — الرد لازم يبقى فوري.' },
+      { lab: 'The exam trap', val: 'PORTD vs PIND', ar: 'لو كتبت PORTE = PORTD هتقرا قيمة البورت اللي انت كتبتها، مش حالة الأزرار. الصح PIND.' }
+    ],
+    final: 'DDRE = 0xff; DDRD = 0x00; PORTE = PIND;'
+  },
+  {
+    id: 'c4', type: 'lcd', tag: 'Section 5 · LCD print 1234', level: 'متوسطة',
+    stem: '<p><b>Write a program that initializes the 16x2 LCD and prints 1234 on the screen.</b></p>' +
+          '<div class="given">TLCD_RS → PB0 · TLCD_RW → PB1 · TLCD_E → PB2\nTLCD_D0..D7 → PC0..PC7</div>',
+    steps: [
+      { lab: 'Step 1 — Wiring', val: 'control: PB0 (RS), PB1 (RW), PB2 (E)\ndata: PC0..PC7 → D0..D7', ar: 'التحكم على بورت B والبيانات على بورت C. ده الترتيب اللي بيتكرر في كل سكشن.' },
+      { lab: 'Step 2 — Ports', val: 'DDRB = 0xff;\nDDRC = 0xff;', ar: 'الاتنين output. البيانات بتطلع على PORTC والتحكم على PORTB.' },
+      { lab: 'Step 3 — Init commands', val: '0x38  8-bit, 2 lines, 5x8\n0x0F  display + cursor + blink\n0x06  cursor increments\n0x01  clear display', ar: 'الترتيب مهم. 0x38 الأول، وبعده 0x0F، وبعده 0x06، وأخيرًا 0x01.' },
+      { lab: 'Step 4 — Write a character', val: 'RS = 1  (data)\nPORTC = character\nE: high → 5 ms → low', ar: 'كل حرف: RS عالي، البيانات على C، وبعدها نبضة على E عشان الشاشة تلقط.' },
+      { lab: 'Helpers (as in the sheet)', val: '#define sbi(P,B) P |= (1<<B)\n#define cbi(P,B) P &= ~(1<<B)\n#define DATA PORTC\n\nvoid Port_Init(void) {\n    DDRB = 0xff;\n    DDRC = 0xff;\n}\nvoid TLCD_EN(void) {\n    cbi(PORTB,2);\n    sbi(PORTB,2);\n}\nvoid E_Pulse(void) {\n    sbi(PORTB,2);\n    _delay_ms(5);\n    cbi(PORTB,2);\n}\nvoid TLCD_DATA(unsigned char d) {\n    DATA = d;\n    TLCD_EN();\n}\nvoid Func_Set(void) {\n    cbi(PORTB,0);\n    cbi(PORTB,1);\n    TLCD_DATA(0x38);\n    E_Pulse();\n}\nvoid Init_LCD(void) {\n    cbi(PORTB,2);\n    _delay_ms(15);\n    Func_Set(); _delay_ms(10);\n    Func_Set(); _delay_us(150);\n    Func_Set();\n    TLCD_DATA(0x0f); E_Pulse();\n    TLCD_DATA(0x06); E_Pulse();\n    TLCD_DATA(0x01); E_Pulse();\n}\nvoid lcd_char(char s) {\n    sbi(PORTB,0);\n    TLCD_DATA(s);\n    E_Pulse();\n}', ar: 'نفس دوال الشيت بالحرف، بس كل سطر قصير عشان تقدر تكتبه بسرعة.' },
+      { lab: 'Full main', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    Port_Init();\n    Init_LCD();\n    lcd_char(49);   /* 1 */\n    lcd_char(50);   /* 2 */\n    lcd_char(51);   /* 3 */\n    lcd_char(52);   /* 4 */\n    while (1);\n    return 0;\n}', ar: 'لاحظ lcd_char(49) = 1 — الكاراكتر بيتكتب بكوده ASCII: 0 = 48، 1 = 49 …' },
+      { lab: 'If you prefer characters', val: 'lcd_char(0x31);  // 1\nlcd_char(0x32);  // 2\nlcd_char(0x33);  // 3\nlcd_char(0x34);  // 4', ar: 'نفس الحاجة بالـ hex: 0x31 = 1 … 0x34 = 4. الاتنين صح.' }
+    ],
+    final: 'DDRB/DDRC = 0xff → init 0x38, 0x0F, 0x06, 0x01 → lcd_char each digit'
+  },
+  {
+    id: 'c5', type: 'servo', tag: 'Section 5 · Servo sweep', level: 'سهلة',
+    stem: '<p><b>Write a program that moves the servo between +90°, 0° and −90° continuously.</b></p>' +
+          '<div class="given">Servo signal → PB7 · Power 5 V · GND common</div>',
+    steps: [
+      { lab: 'Step 1 — Pulse widths', val: '+90° → 0.7 ms\n  0° → 1.5 ms\n-90° → 2.3 ms\nperiod = 20 ms', ar: 'الزاوية = عرض النبضة. والـ period ثابت 20ms.' },
+      { lab: 'Step 2 — The low time', val: '20 ms - 0.7 ms  = 19.3 ms\n20 ms - 1.5 ms  = 18.5 ms\n20 ms - 2.3 ms  = 17.7 ms', ar: 'بعد ما تقفل الـ pin تستنى الباقي عشان الدورة تكمّل 20ms.' },
+      { lab: 'Step 3 — Output pin', val: 'sbi(DDRB,7);   // PB7 = output', ar: 'الإشارة على PB7 (OC1A لو هتستخدم Timer1 PWM).' },
+      { lab: 'Full program', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n#include <util/delay.h>\n#define sbi(P,B) P |= (1<<B)\n#define cbi(P,B) P &= ~(1<<B)\n\nint main(void) {\n    unsigned int i;\n    sbi(DDRB,7);\n    while (1) {\n        for (i=0; i<50; i++) {   /* +90 */\n            sbi(PORTB,7); _delay_us(700);\n            cbi(PORTB,7); _delay_us(19300);\n        }\n        for (i=0; i<50; i++) {   /* 0 */\n            sbi(PORTB,7); _delay_us(1500);\n            cbi(PORTB,7); _delay_us(18500);\n        }\n        for (i=0; i<50; i++) {   /* -90 */\n            sbi(PORTB,7); _delay_us(2300);\n            cbi(PORTB,7); _delay_us(17700);\n        }\n    }\n    return 0;\n}', ar: 'التكرار 50 مرة بيدي ~1 ثانية لكل زاوية (50 × 20ms). ده اللي بيثبت السيرفو على الزاوية.' }
+    ],
+    final: 'sbi(PORTB,7) + 700/1500/2300 µs pulse + complement to 20 ms'
+  },
+  {
+    id: 'c6', type: 'servo', tag: 'Section 7 · Servo + LCD', level: 'صعبة',
+    stem: '<p><b>Move the servo between +90°, 0° and −90° and display the current angle on the LCD.</b></p>' +
+          '<div class="given">LCD: RS→PB0, RW→PB1, E→PB2, data→PC0..PC7\nServo signal → PB7</div>',
+    steps: [
+      { lab: 'What is added', val: 'the LCD helpers + lcd(x, y, text)\nfrom the Section 5 program', ar: 'نفس دوال الـ LCD بالحرف، وبنضيف السيرفو على PB7.' },
+      { lab: 'Cursor positions', val: 'line 0: 0x80 + x\nline 1: 0xC0 + x', ar: 'لو الرسالة طويلة اكتبها من أول عمود: lcd(0,0,"...")(16 حرف بالكتير).' },
+      { lab: 'Main structure', val: 'Port_Init(); Init_LCD();\nsbi(DDRB,7);\nwhile (1) {\n  for (i=0; i<20; i++) {\n    lcd(0,0,"Servo angle= +90");\n    pulse(700, 19300);\n  }\n  clrscr();\n  ... same for 0 and -90\n}', ar: 'الـ lcd جوه الـ loop: عشان الرسالة تتكتب مع كل نبضة، والـ clrscr قبل الزاوية الجديدة.' },
+      { lab: 'Full main (as in the sheet)', val: 'int main(void) {\n    unsigned int i;\n    sbi(DDRB,7);\n    Port_Init();\n    Init_LCD();\n    while (1) {\n        for (i=0; i<20; i++) {\n            lcd(0,0,"Servo angle= +90");\n            sbi(PORTB,7); _delay_us(700);\n            cbi(PORTB,7); _delay_us(19300);\n        }\n        clrscr();\n        for (i=0; i<20; i++) {\n            lcd(0,0,"Servo angle= 0");\n            sbi(PORTB,7); _delay_us(1500);\n            cbi(PORTB,7); _delay_us(18500);\n        }\n        clrscr();\n        for (i=0; i<20; i++) {\n            lcd(0,0,"Servo angle= -90");\n            sbi(PORTB,7); _delay_us(2300);\n            cbi(PORTB,7); _delay_us(17700);\n        }\n        clrscr();\n    }\n    return 0;\n}', ar: 'ده الـ main اللي في Section 7. الدوال (Port_Init / Init_LCD / lcd / clrscr) بتتكتب فوقه زي سكشن 5.' },
+      { lab: 'Marks tip', val: 'write the helper functions too,\neven briefly', ar: 'لو كتبت الـ main بس من غير تعريف الدوال، المصحح بيعتبر الكود ناقص. اكتب الدوال أو على الأقل رأسها.' }
+    ],
+    final: 'LCD init + lcd(0,0,text) inside the pulse loop + clrscr between angles'
+  },
+  {
+    id: 'c7', type: 'motor', tag: 'Section 6 · DC motor', level: 'متوسطة',
+    stem: '<p><b>Write a program that runs the DC motor forward for 1 s, stops 1 s, runs reverse 1 s, stops 1 s, and repeats.</b></p>' +
+          '<div class="given">PB6 → MD1 · PB7 → MD2 · PF0 → MOTOR_EN</div>',
+    steps: [
+      { lab: 'Step 1 — Pin roles', val: 'MD1 (PB6) + MD2 (PB7)\n   = direction\nMOTOR_EN (PF0) = enable / stop', ar: 'اتجاه من PB6/PB7، وتشغيل/إيقاف من PF0.' },
+      { lab: 'Step 2 — Directions', val: 'PB6=0, PB7=1 → clockwise\nPB6=1, PB7=0 → counter-clockwise\nEN = 0 → stopped', ar: 'عكس البتات بيعكس الاتجاه. وEN = 0 بيوقف الموتور مهما كان الاتجاه.' },
+      { lab: 'Step 3 — Outputs', val: 'DDRB = 0xff;   // PB6, PB7\nDDRF = 0x01;   // PF0 only', ar: 'DDRF = 0x01 معناها أول pin بس output — مش 0xff.' },
+      { lab: 'Full program', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n#include <util/delay.h>\n#define sbi(P,B) P |= (1<<B)\n#define cbi(P,B) P &= ~(1<<B)\n\nint main(void) {\n    DDRB = 0xff;\n    DDRF = 0x01;\n    while (1) {\n        PORTF = 0x01;   /* enable */\n        cbi(PORTB,6); sbi(PORTB,7);\n        _delay_ms(1000);\n        PORTF = 0x00;   /* stop */\n        _delay_ms(1000);\n        PORTF = 0x01;\n        sbi(PORTB,6); cbi(PORTB,7);\n        _delay_ms(1000);\n        PORTF = 0x00;\n        _delay_ms(1000);\n    }\n    return 0;\n}', ar: 'الترتيب: enable → اتجاه → delay → stop. لو عكست، الموتور بيقف ومش بيلف.' }
+    ],
+    final: 'PORTF enable + PB6/PB7 direction + 1 s delays'
+  },
+  {
+    id: 'c8', type: 'motor', tag: 'Section 8 · DC motor + LCD', level: 'صعبة',
+    stem: '<p><b>Run the DC motor forward, stop, reverse, stop, and display the current state on the LCD.</b></p>' +
+          '<div class="given">LCD on PB0/PB1/PB2 + PC0..PC7\nMD1→PB6, MD2→PB7, MOTOR_EN→PF0</div>',
+    steps: [
+      { lab: 'Same motor logic', val: 'enable → direction → delay → stop', ar: 'نفس منطق سكشن 6، بس بنضيف سطر lcd قبل كل delay.' },
+      { lab: 'LCD text per state', val: 'lcd(0,0,"DC: Clockwise");\nlcd(0,0,"DC: Stopped ");\nlcd(0,0,"DC: AntiClockwise");', ar: 'خلي بالك من عدد الحروف: 16x2 معناها 16 حرف في السطر — "DC: AntiClockwise" 17 حرف، فبيتقطع. ده موجود كده في الشيت.' },
+      { lab: 'Clear before new text', val: 'clrscr();\nthen lcd(...)', ar: 'لو مش هتعمل clear، النص القديم بيفضل جنب الجديد وبيبقى مش مفهوم.' },
+      { lab: 'Full main', val: 'int main(void) {\n    Port_Init();\n    Init_LCD();\n    DDRB = 0xff;\n    DDRF = 0x01;\n    while (1) {\n        PORTF = 0x01;\n        cbi(PORTB,6); sbi(PORTB,7);\n        lcd(0,0,"DC: Clockwise");\n        _delay_ms(5000);\n\n        PORTF = 0x00;\n        clrscr();\n        lcd(0,0,"DC: Stopped ");\n        _delay_ms(2000);\n\n        PORTF = 0x01;\n        sbi(PORTB,6); cbi(PORTB,7);\n        lcd(0,0,"DC: AntiClockwise");\n        _delay_ms(5000);\n\n        PORTF = 0x00;\n        clrscr();\n        lcd(0,0,"DC: Stopped ");\n        _delay_ms(2000);\n    }\n    return 0;\n}', ar: 'نفس الـ main اللي في Section 8 — لاحظ إن الـ delays هنا 5000 و 2000 مش 1000.' },
+      { lab: 'Careful', val: 'the sheet says 1 second in the text\nbut uses 5000/2000 ms in the code', ar: 'لو السؤال قال "1 ثانية" اكتب 1000، ولو بيطلب نفس كود الشيت اكتب 5000/2000. اقري نص السؤال.' }
+    ],
+    final: 'motor sequence + lcd(0,0,state) + clrscr between states'
+  },
+  {
+    id: 'c9', type: 'motor', tag: 'Section 6 · Stepper', level: 'متوسطة',
+    stem: '<p><b>Rotate a stepper motor continuously counter-clockwise using 1-phase excitation.</b></p>' +
+          '<div class="given">PB0→ST_A · PB1→ST_B · PB2→ST_A′ · PB3→ST_B′\n7.5° per pulse</div>',
+    steps: [
+      { lab: 'Step 1 — The sequence', val: '0x01 → 0x02 → 0x04 → 0x08\n   (counter-clockwise)\n0x08 → 0x04 → 0x02 → 0x01\n   (clockwise)', ar: 'كل قيمة بتشغّل ملف واحد. الترتيب الطبيعي بيلف عكس عقارب الساعة، والعكسي بيلف معاها.' },
+      { lab: 'Step 2 — Direction register', val: 'DDRB = 0x0f;   // PB0..PB3 only', ar: '0x0f = أول 4 بتات بس. مش 0xff لأن باقي البورت مش مستخدم.' },
+      { lab: 'Full program', val: '#define F_CPU 14745600UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    DDRB = 0x0f;\n    while (1) {\n        PORTB = 0x01; _delay_ms(10);\n        PORTB = 0x02; _delay_ms(10);\n        PORTB = 0x04; _delay_ms(10);\n        PORTB = 0x08; _delay_ms(10);\n    }\n    return 0;\n}', ar: 'كل نبضة 10ms. لو عايزه يلف أسرع قلّل الـ delay.' },
+      { lab: 'Speed / angle', val: '48 pulses = 360°  (360 / 7.5)\n10 ms each → ~0.48 s per turn', ar: 'لو السؤال طلب سرعة أو زاوية، الحساب من 7.5° لكل نبضة.' }
+    ],
+    final: 'DDRB = 0x0f; PORTB = 0x01/0x02/0x04/0x08 with 10 ms delays'
+  },
+
+  /* Part F — quick numbers */
+  {
+    id: 'n1', type: 'num', tag: 'Stepper · عدد النبضات', level: 'سهلة',
+    stem: '<p><b>A stepper motor moves 7.5° per pulse (1-phase excitation). How many pulses are needed to turn 180°, and how long does it take if each pulse is followed by a 10 ms delay?</b></p>',
+    steps: [
+      { lab: 'Step 1 — Pulses', val: '180 / 7.5 = 24 pulses', ar: 'الزاوية ÷ زاوية الخطوة.' },
+      { lab: 'Step 2 — Time', val: '24 × 10 ms = 240 ms', ar: 'عدد النبضات × الـ delay.' },
+      { lab: 'Bonus', val: '360 / 7.5 = 48 pulses\n48 × 10 ms = 480 ms', ar: 'لو سأل عن اللفة الكاملة: 48 نبضة و480ms.' }
+    ],
+    final: '24 pulses · 240 ms'
+  },
+  {
+    id: 'n2', type: 'num', tag: 'Servo · pulse for an angle', level: 'متوسطة',
+    stem: '<p><b>The servo uses 0.7 ms for +90°, 1.5 ms for 0°, 2.3 ms for −90°. What pulse width moves it to +45°, and what low delay completes the 20 ms period?</b></p>',
+    steps: [
+      { lab: 'Step 1 — Map the range', val: '180° of travel = 2.3 - 0.7 = 1.6 ms\n1° = 1.6 / 180 = 0.00889 ms', ar: 'المدى كله 1.6ms على 180 درجة.' },
+      { lab: 'Step 2 — Width for +45°', val: '0.7 + (45 + 90) × 0.00889\n= 0.7 + 1.2 = 1.9 ms', ar: 'من −90 (+90 درجة قدام) نضيف 135 × 0.00889 = 1.2ms.' },
+      { lab: 'Step 3 — Low delay', val: '20 - 1.9 = 18.1 ms → _delay_us(18100)', ar: 'الباقي من الـ 20ms.' },
+      { lab: 'Check', val: 'duty = 1.9 / 20 = 9.5 %', ar: 'لو حبيت تتأكد: 1.5ms = 7.5% و2.3ms = 11.5%.' }
+    ],
+    final: '1.9 ms pulse · 18.1 ms low'
+  },
+  {
+    id: 'n3', type: 'num', tag: 'LED · قراية الـ hex', level: 'سهلة',
+    stem: '<p><b>Which LEDs are on for each value written to PORTE?</b></p>' +
+          '<div class="given">PORTE = 0x0F\nPORTE = 0xF0\nPORTE = 0xAA\nPORTE = 0x55</div>',
+    steps: [
+      { lab: '0x0F', val: '0000 1111 → PE0, PE1, PE2, PE3', ar: 'النص الفاضي = 0 = مقفول، والنص اللي فيه 1 = شغال. 0x0F = أول أربعة.' },
+      { lab: '0xF0', val: '1111 0000 → PE4, PE5, PE6, PE7', ar: 'العكس: آخر أربعة.' },
+      { lab: '0xAA', val: '1010 1010 → PE1, PE3, PE5, PE7', ar: 'A = 1010، فبيت ورا بيت.' },
+      { lab: '0x55', val: '0101 0101 → PE0, PE2, PE4, PE6', ar: 'عكس 0xAA بالظبط.' },
+      { lab: 'Rule', val: 'bit0 = PE0 (rightmost bit)', ar: 'البت الأقل قيمة هو PE0 — على اليمين. اكتب الـ 8 بتات بالترتيب ده قبل ما تجاوب.' }
+    ],
+    final: '0x0F → PE0-PE3 · 0xF0 → PE4-PE7 · 0xAA → odd pins · 0x55 → even pins'
+  },
+  {
+    id: 'n4', type: 'num', tag: 'LED · زمن الدورة', level: 'سهلة',
+    stem: '<p><b>Eight LEDs light one after another with 500 ms each, then the cycle repeats. How long is one full cycle, and what value lights LED3 only?</b></p>',
+    steps: [
+      { lab: 'Cycle time', val: '8 × 500 ms = 4000 ms = 4 s', ar: '8 خطوات × 0.5 ثانية.' },
+      { lab: 'LED3 only', val: 'bit3 = 1 → 0000 1000 = 0x08', ar: 'LED0 = 0x01، LED1 = 0x02، LED2 = 0x04، LED3 = 0x08.' },
+      { lab: 'Careful with numbering', val: 'LED3 is the 4th LED\n(LED0 is the first)', ar: 'الترقيم من صفر. ده أكتر حاجة بتتلخبط فيها في السؤال ده.' }
+    ],
+    final: '4 s · 0x08'
+  }
+);
+
+</script>
+<script>
+
+/* engine: one problem at a time, reveal after attempt, mark got/missed, second pass on missed */
+(function(){
+  var SEQ = { fund:1, tf:2, linux:3, essay:4, lcd:5, servo:6, code:7, motor:8, num:9 };
+  var P = (window.PROBLEMS || []).map(function(p,i){ return {p:p,i:i}; })
+    .sort(function(a,b){ var sa = SEQ[a.p.type]||9, sb = SEQ[b.p.type]||9; if(sa!==sb) return sa-sb;
+      var oa = (a.p.ord||a.i), ob = (b.p.ord||b.i); return oa-ob; })
+    .map(function(x){ return x.p; });
+  var M = window.METHODS || {};
+  var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
+  var SIG = P.map(function(p){return p.id;}).join(',');
+  var st = load() || { order: P.map(function(p){return p.id;}), i:0, missed:{}, pass:1, marked:{}, done:false, sig:SIG };
+  var main = document.getElementById('main');
+  var showAr = true, revealed = false, methodOpen = true;
+
+  function load(){ try{ var s = JSON.parse(localStorage.getItem('esdrill_final')||'null'); if(s && s.order && s.order.length && s.sig === SIG) return s; }catch(e){} return null; }
+  function save(){ try{ st.sig = SIG; localStorage.setItem('esdrill_final', JSON.stringify(st)); }catch(e){} }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function progress(){
+    var total = st.order.length, n = st.i;
+    document.getElementById('pos').textContent = 'سؤال ' + Math.min(n+1,total) + ' من ' + total + (st.pass>1?' · المرور التاني':'');
+    document.getElementById('barfill').style.width = Math.round(100*n/Math.max(1,total)) + '%';
+    var m = Object.keys(st.missed).length;
+    document.getElementById('stats').textContent = (total-n) + ' فاضل · ' + m + ' فوتتها';
+    document.getElementById('fmiss').textContent = 'اللي فوتته: ' + m;
+  }
+
+  function methodHtml(p){
+    var m = M[p.type]; if(!m) return '';
+    var lis = (m.steps||[]).map(function(s){ return '<li>' + s + '</li>'; }).join('');
+    return '<section class="method" id="method">' +
+      '<h2><span class="en">' + esc(m.en) + '</span><span>— الطريقة</span></h2>' +
+      '<p class="sub">' + esc(m.sub||'') + '</p>' +
+      (methodOpen ? '<ol>' + lis + '</ol>' : '') +
+      '<div class="done"><b>خلصت امتى؟</b> ' + (m.done||'') + '</div>' +
+      '<div class="acts" style="margin-top:9px"><button class="ghost" id="mtoggle">' + (methodOpen?'اقفل الطريقة':'افتح الطريقة') + '</button></div>' +
+      '</section>';
+  }
+
+  function render(){
+    if(st.done){ renderDone(); progress(); return; }
+    var p = byId[st.order[st.i]];
+    if(!p){ st.done = true; save(); return render(); }
+    var m = M[p.type]||{};
+    var steps = (p.steps||[]).map(function(s){
+      return '<div class="step">' +
+        '<div class="lab">' + esc(s.lab) + '</div>' +
+        (s.val ? '<div class="val">' + esc(s.val) + '</div>' : '') +
+        (s.ar ? '<div class="ar">' + s.ar + '</div>' : '') +
+        '</div>';
+    }).join('');
+    main.innerHTML =
+      methodHtml(p) +
+      '<section class="card">' +
+        '<div class="badges"><span class="b n">' + (st.i+1) + '</span><span class="b t">' + esc(p.tag||'') + '</span>' +
+          (p.level?'<span class="b">'+esc(p.level)+'</span>':'') + '</div>' +
+        '<div class="stem">' + p.stem + '</div>' +
+        (p.hint? '<div class="hint">' + p.hint + '</div>' : '') +
+        '<div class="acts">' +
+          '<button id="rev">' + (revealed?'اقفل الحل':'ورّيني الحل') + '</button>' +
+        '</div>' +
+        (revealed ? '<div class="sol"><div class="hd">الحل خطوة بخطوة — نفس ترتيب الطريقة</div>' + steps +
+          (p.final ? '<div class="final"><div class="lab">الإجابة النهائية</div><div class="val">' + esc(p.final) + '</div>' +
+            (p.final_ar?'<div class="ar" style="margin-top:4px">'+p.final_ar+'</div>':'') + '</div>' : '') +
+          '</div>' +
+          '<div class="acts"><button class="good" id="got">فهمتها ✓</button><button class="bad" id="miss">فوتتني ✗</button></div>'
+        : '') +
+      '</section>';
+    document.getElementById('rev').onclick = function(){ revealed = !revealed; render(); };
+    var mt = document.getElementById('mtoggle'); if(mt) mt.onclick = function(){ methodOpen = !methodOpen; render(); };
+    if(revealed){
+      document.getElementById('got').onclick = function(){ mark(false); };
+      document.getElementById('miss').onclick = function(){ mark(true); };
+    }
+    progress();
+  }
+
+  function mark(missed){
+    var p = byId[st.order[st.i]];
+    if(missed && st.pass === 1){ st.missed[p.id] = 1; } else if(!missed){ delete st.missed[p.id]; }
+    st.i++; revealed = false; save();
+    if(st.i >= st.order.length){
+      if(st.pass === 1){
+        var left = st.order.filter(function(id){ return st.missed[id]; });
+        if(left.length){ st.pass = 2; st.order = left; st.i = 0; }
+        else { st.done = true; }
+      } else { st.done = true; }
+      save();
+    }
+    render(); window.scrollTo(0,0);
+  }
+
+  function renderDone(){
+    var missed = Object.keys(st.missed).length;
+    main.innerHTML = '<section class="done-box"><h2>خلصت المادة 🎯</h2>' +
+      '<div class="sc">' + (missed? ('فاضل ' + missed + ' سؤال فوتته — اضغط "اللي فوتته" تعيدهم.') : 'كل الأسئلة عدت عليك مرة، ومفيش حاجة فوتتها.') + '</div>' +
+      '<div class="acts" style="justify-content:center"><button id="restart" class="ghost">ابدأ من الأول</button></div></section>';
+    document.getElementById('restart').onclick = function(){
+      st = { order: P.map(function(p){return p.id;}), i:0, missed:{}, pass:1, marked:{}, done:false, sig:SIG };
+      revealed = false; save(); render();
+    };
+    document.getElementById('fmiss').textContent = 'اللي فوتته: ' + missed;
+  }
+
+  /* timer */
+  var left = 30*60, running = false, tick = null, tb = document.getElementById('tbtn');
+  function paint(){ var m = Math.floor(left/60), s = left%60; tb.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s + (running?' ⏸':' ▶'); tb.className = 'tbtn' + (running?' run':''); }
+  tb.onclick = function(){ running = !running; if(running){ tick = setInterval(function(){ if(left>0){ left--; paint(); } else { clearInterval(tick); running=false; paint(); } },1000); } else { clearInterval(tick); } paint(); };
+  paint();
+
+  document.getElementById('far').onclick = function(){
+    showAr = !showAr; this.classList.toggle('on', showAr);
+    document.body.classList.toggle('noar', !showAr);
+  };
+  document.getElementById('fmode').onclick = function(){ window.scrollTo(0,0); render(); };
+  document.getElementById('fmiss').onclick = function(){
+    var left = st.order.filter(function(id){ return st.missed[id]; });
+    if(!left.length){ alert('مفيش أسئلة فوتتها لحد دلوقتي.'); return; }
+    st.order = left; st.i = 0; st.pass = 2; st.done = false; revealed = false; save(); render(); window.scrollTo(0,0);
+  };
+  render();
+})();
+
+
+</script>
+</body>
+</html>
